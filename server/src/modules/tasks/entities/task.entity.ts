@@ -1,12 +1,4 @@
-import {
-    Column,
-    CreateDateColumn,
-    Entity,
-    JoinColumn,
-    ManyToOne,
-    PrimaryGeneratedColumn,
-    UpdateDateColumn,
-} from 'typeorm';
+import {Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn} from 'typeorm';
 import { UserEntity } from '../../auth/entities/user.entity';
 
 export enum TaskPriority {
@@ -31,7 +23,7 @@ export class TaskEntity {
     title: string;
 
     @Column({ type: 'text', nullable: true })
-    description: string;
+    description: string | null;
 
     @Column({ type: 'timestamp' })
     due_date: Date;

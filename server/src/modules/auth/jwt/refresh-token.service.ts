@@ -21,13 +21,6 @@ export class RefreshTokenService {
             REFRESH_TOKEN_TTL_SECONDS,
         );
     }
-
-    async isRefreshTokenActive(jti: string): Promise<boolean> {
-        const result = await this.redis.exists(this.getRefreshKey(jti));
-
-        return result === 1;
-    }
-
     async getRefreshTokenUserId(jti: string): Promise<number | null> {
         const userId = await this.redis.get(this.getRefreshKey(jti));
 

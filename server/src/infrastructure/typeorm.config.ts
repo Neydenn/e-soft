@@ -1,7 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { UserEntity } from '../modules/auth/entities/user.entity';
-import { PermissionEntity } from '../modules/auth/entities/permissions.entity';
 import { RoleEntity } from '../modules/auth/entities/role.entity';
 import { TaskEntity } from '../modules/tasks/entities/task.entity';
 
@@ -15,6 +14,6 @@ export const getTypeOrmConfig = (
     password: config.get<string>('db.password'),
     database: config.get<string>('db.name'),
     autoLoadEntities: true,
-    synchronize: false,
-    entities: [UserEntity, PermissionEntity, RoleEntity, TaskEntity],
+    synchronize: true,
+    entities: [UserEntity, RoleEntity, TaskEntity],
 });

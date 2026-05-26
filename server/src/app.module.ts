@@ -4,6 +4,8 @@ import { ConfigModule } from '@nestjs/config';
 import configuration from './config/configuration';
 import { RedisModule } from './infrastructure/redis.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { TasksModule } from './modules/tasks/tasks.module';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
     imports: [
@@ -14,6 +16,8 @@ import { AuthModule } from './modules/auth/auth.module';
         DatabaseModule,
         RedisModule,
         AuthModule,
+        TasksModule,
+        UsersModule,
     ],
     controllers: [],
     providers: [],

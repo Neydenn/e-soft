@@ -5,7 +5,6 @@ import { RedisModule } from '../../infrastructure/redis.module';
 import { AuthController } from './auth.controller';
 import { AuthRepository } from './auth.repo';
 import { AuthService } from './auth.service';
-import { PermissionEntity } from './entities/permissions.entity';
 import { RoleEntity } from './entities/role.entity';
 import { UserEntity } from './entities/user.entity';
 import { JwtAuthGuard } from './jwt/jwt-auth.guard';
@@ -14,7 +13,7 @@ import { RefreshTokenService } from './jwt/refresh-token.service';
 
 @Module({
     imports: [
-        TypeOrmModule.forFeature([UserEntity, RoleEntity, PermissionEntity]),
+        TypeOrmModule.forFeature([UserEntity, RoleEntity]),
         JwtModule.register({}),
         RedisModule,
     ],
@@ -26,6 +25,6 @@ import { RefreshTokenService } from './jwt/refresh-token.service';
         RefreshTokenService,
         JwtAuthGuard,
     ],
-    exports: [AuthService, JwtTokenService, JwtAuthGuard],
+    exports: [AuthService, AuthRepository, JwtTokenService, JwtAuthGuard],
 })
 export class AuthModule {}
